@@ -1,12 +1,12 @@
 app:
-  image: vprocontainers/vprofileapp
+  image: 0596893695/vprofileapp
   tag: latest
   replicas: 1
   containerPort: 8080
   servicePort: 8080
 
 db:
-  image: vprocontainers/vprofiledb
+  image: 0596893695/vprofiledb
   tag: latest
   replicas: 1
   containerPort: 3306
@@ -36,7 +36,7 @@ initcontainers:
 
 ingress:
   enabled: true
-  host: vprofile.hkhinfoteck.xyz
+  host: vprofile.mikeholas.xyz
   servicePort: 8080
 
 secrets:
