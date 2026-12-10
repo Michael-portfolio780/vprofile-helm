@@ -34,8 +34,8 @@ ingress:
   host: vprofile.mikeholas.xyz
   servicePort: 8080
 secrets:
-  dbPassword: app-secret
-  rmqPassword: app-secret
+  dbPassword: vprodbpass
+  rmqPassword: guest
 dockerregistry:
   enabled: false
   server: https://index.docker.io/v1/
