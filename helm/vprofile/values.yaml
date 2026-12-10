@@ -1,0 +1,61 @@
+app:
+  image: 845037329580.dkr.ecr.eu-north-1.amazonaws.com/vprofileappimg
+  tag: 006066e
+  replicas: 1
+  containerPort: 8080
+  servicePort: 8080
+db:
+  image: 0596893695/vprofiledb
+  tag: latest
+  replicas: 1
+  containerPort: 3306
+  servicePort: 3306
+  storageClass: gp2
+  storageSize: 3Gi
+memcached:
+  image: memcached
+  tag: latest
+  replicas: 1
+  containerPort: 11211
+  servicePort: 11211
+rabbitmq:
+  image: rabbitmq
+  tag: latest
+  replicas: 1
+  containerPort: 5672
+  servicePort: 5672
+  defaultUser: guest
+initcontainers:
+  enabled: true
+  image: busybox
+  tag: latest
+ingress:
+  enabled: true
+  host: vprofile.mikeholas.xyz
+  servicePort: 8080
+secrets:
+  dbPassword: app-secret
+  rmqPassword: app-secret
+dockerregistry:
+  enabled: false
+  server: https://index.docker.io/v1/
+  username: ""
+  password: ""
+  email: ""
+monitoring:
+  namespace: monitoring
+  grafana:
+    image: grafana/grafana
+    tag: "11.4.0"
+    replicas: 1
+    port: 3000
+  prometheus:
+    image: prom/prometheus
+    tag: "v3.1.0"
+    replicas: 1
+    port: 9090
+    storageSize: 3Gi
+  alloy:
+    image: grafana/alloy
+    tag: "v1.5.1"
+    port: 12345

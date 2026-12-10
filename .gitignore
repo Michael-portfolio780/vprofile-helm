@@ -1,0 +1,19 @@
+# Helm package artifacts
+*.tgz
+
+# Helm working files
+.helm/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local rendered manifests
+rendered/
+
+# Kubernetes secret manifests
+secret.yaml
+app-secret
+app-secret.yaml
